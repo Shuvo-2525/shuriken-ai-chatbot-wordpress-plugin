@@ -1,0 +1,372 @@
+/*
+ * WPH Chatbot Admin Styles
+ * This file styles the new Tailwind-based admin UI.
+ */
+
+/* Style for the wrapper to fit inside WP Admin */
+.wph-chatbot-admin-wrap {
+    margin-top: 20px;
+    margin-right: 20px; /* Standard WP admin margin */
+    max-width: 1280px;
+}
+
+/* Hide the default WordPress form table layout */
+.wph-chatbot-admin-wrap > form > table.form-table,
+.wph-chatbot-admin-wrap > .updated {
+    display: none;
+}
+
+/* Style the form tables inside our new cards */
+.wph-chatbot-form-table {
+    width: 100%;
+    border: none;
+    margin-top: 0;
+}
+
+.wph-chatbot-form-table th,
+.wph-chatbot-form-table td {
+    padding: 20px 0;
+    border-bottom: 1px solid #E3E5E8; /* Equivalent to border-border-color */
+    vertical-align: top;
+}
+
+.wph-chatbot-form-table tr:first-child th,
+.wph-chatbot-form-table tr:first-child td {
+    padding-top: 0;
+}
+
+.wph-chatbot-form-table tr:last-child th,
+.wph-chatbot-form-table tr:last-child td {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.wph-chatbot-form-table th {
+    padding-right: 24px;
+    width: 33.33%;
+}
+
+.wph-chatbot-form-table td {
+    width: 66.66%;
+}
+
+/* Ensure the save button has correct margins */
+.wph-chatbot-admin-wrap header .submit {
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Style the "Entries" list view --- */
+
+/* Hide default "Add New" button */
+body.post-type-wph_entries .page-title-action {
+    display: none;
+}
+
+/* Apply Overflow to the main wrap container FOR THIS PAGE ONLY */
+body.post-type-wph_entries #wpbody-content .wrap {
+    margin: 0;
+    padding: 20px;
+    max-width: 100%;
+    /* IMPORTANT: Do not force vertical clipping on the main wrap. Limit only horizontal
+       overflow if needed. Setting overflow-x alone previously prevented normal page
+       vertical scrolling in some admin setups. Keep the page flow intact and let the
+       inner table wrapper handle scrolling. */
+    overflow-x: auto !important; /* Allow horizontal scroll on the main content wrap if needed */
+    overflow-y: visible; /* Ensure page can still scroll vertically */
+    box-sizing: border-box; /* Ensure padding doesn't add to width */
+}
+
+
+/* Table Navigation / Filters Bar (Top) */
+body.post-type-wph_entries .tablenav.top {
+    background-color: #ffffff; /* bg-white */
+    padding: 1rem 1.5rem; /* p-4 md:p-6 */
+    border-radius: 0.75rem; /* Slightly smaller radius */
+    border: 1px solid #E3E5E8; /* border border-border-color */
+    box-shadow: 0px 1px 2px 0px rgba(118, 126, 148, 0.06); /* Subtle shadow */
+    margin-top: 2rem;
+    margin-bottom: 1.5rem; /* Add space below filters */
+    height: auto;
+    display: flex; /* Use flexbox */
+    justify-content: space-between; /* Space out left/right sections */
+    align-items: center; /* Vertically center items */
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    gap: 1rem; /* Gap between left/right sections */
+}
+/* Left section (bulk actions, filters) */
+body.post-type-wph_entries .tablenav.top .alignleft {
+    display: flex;
+    flex-wrap: wrap; /* Allow items within to wrap */
+    gap: 0.75rem; /* Space between filter elements */
+    align-items: center;
+    float: none !important; /* Override WP float */
+    margin-right: auto; /* Push right section away */
+}
+/* Right section (search, item count) */
+body.post-type-wph_entries .tablenav.top .alignright {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    float: none !important; /* Override WP float */
+    margin-left: auto; /* Push left section away */
+}
+
+/* Style individual actions within the bars */
+body.post-type-wph_entries .tablenav .actions {
+    padding: 0;
+}
+body.post-type-wph_entries .tablenav.top .bulkactions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+
+/* Remove the separate table wrapper styling - scrolling is now on .wrap */
+body.post-type-wph_entries .wp-list-table-wrap {
+     /* Make this the main scroll container for the list table. Setting both axes
+         allows up/down and left/right scrolling inside the list area without clipping
+         the rest of the admin page. Use !important to override WP core admin rules. */
+     display: block;
+     overflow-x: auto !important;
+     overflow-y: auto !important;
+     -webkit-overflow-scrolling: touch; /* smoother scrolling on touch devices */
+     background-color: transparent;
+     border: none;
+     margin-top: 0;
+     box-sizing: border-box;
+     box-shadow: none;
+     /* Constrain the height so the table gets an internal vertical scrollbar on smaller
+         viewports instead of pushing the whole page. Adjust the calc() value if you
+         want a different visible area (header + filters + footer accounted for). */
+     max-height: calc(100vh - 260px) !important; /* adjustable; keeps pagination visible */
+     width: 100%;
+}
+
+
+/* Style the main WP list table (.wp-list-table) */
+body.post-type-wph_entries .wp-list-table {
+    border: 1px solid #E3E5E8; /* Add border */
+    width: 100%; /* Take full width */
+    /* Increase min-width so long column lists trigger horizontal scrolling inside the
+       wrapper rather than overflowing the page. Tune as needed based on your columns. */
+    min-width: 1200px; /* Force minimum width to ensure horizontal scrollbar appears when needed */
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 0.75rem; /* rounded-lg */
+    box-shadow: 0px 1px 2px 0px rgba(118, 126, 148, 0.06); /* Subtle shadow */
+    /* Let the wrapper show scrollbars; avoid hiding overflow here so the table layout
+       can be scrolled instead of overflowing its container */
+    overflow: visible;
+    margin-top: 0; /* remove any top margin */
+}
+
+
+/* Remove default WP alternating row colors */
+body.post-type-wph_entries .wp-list-table tbody tr.alternate {
+    background-color: #ffffff;
+}
+body.post-type-wph_entries .wp-list-table tbody tr:hover {
+     background-color: #FAFAFB !important; /* bg-light */
+}
+
+
+/* Style table header (thead) */
+body.post-type-wph_entries .wp-list-table thead th {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #9FA3AB;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid #E3E5E8;
+    background-color: #ffffff;
+    white-space: nowrap;
+}
+/* Checkbox column header alignment */
+body.post-type-wph_entries .wp-list-table thead th#cb,
+body.post-type-wph_entries .wp-list-table thead .manage-column.column-cb {
+     width: 2.5rem;
+     padding: 1rem;
+     vertical-align: middle;
+     text-align: center;
+}
+body.post-type-wph_entries .wp-list-table thead .manage-column.column-cb input[type="checkbox"] {
+    margin: 0 auto;
+    display: block;
+}
+
+/* Style table body (tbody) cells (td) */
+body.post-type-wph_entries .wp-list-table tbody td {
+    padding: 1rem 1.25rem;
+    vertical-align: middle;
+    color: #5B616F;
+    border-top: 1px solid #E3E5E8; /* Use border-top for separation */
+    border-bottom: none; /* Remove bottom border */
+    font-size: 0.875rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+/* First row doesn't need top border */
+body.post-type-wph_entries .wp-list-table tbody tr:first-child td {
+    border-top: none;
+}
+/* Allow wrapping for specific columns if needed */
+body.post-type-wph_entries .wp-list-table tbody td.column-query,
+body.post-type-wph_entries .wp-list-table tbody td.column-current_page_url {
+    white-space: normal;
+}
+
+/* Checkbox column body alignment */
+body.post-type-wph_entries .wp-list-table tbody th.check-column {
+    padding: 1rem;
+    vertical-align: middle;
+    text-align: center;
+    border-top: 1px solid #E3E5E8;
+    border-bottom: none;
+}
+body.post-type-wph_entries .wp-list-table tbody tr:first-child th.check-column {
+    border-top: none;
+}
+body.post-type-wph_entries .wp-list-table tbody input[type="checkbox"] {
+    margin: 0 auto;
+    display: block;
+}
+
+
+/* Style the primary link in the first column */
+body.post-type-wph_entries .wp-list-table tbody td.column-primary strong,
+body.post-type-wph_entries .wp-list-table tbody td.column-primary strong a {
+    font-weight: 500;
+    color: #1A2133;
+    font-size: 0.875rem;
+}
+body.post-type-wph_entries .wp-list-table tbody td .post-state {
+    font-size: 0.75rem;
+    color: #9FA3AB;
+}
+
+
+/* Row Actions (View | Trash) */
+body.post-type-wph_entries .wp-list-table .row-actions {
+    color: #9FA3AB;
+    padding-top: 0.25rem;
+    font-size: 0.8rem;
+    left: 0;
+}
+body.post-type-wph_entries .wp-list-table .row-actions span {
+    margin: 0 0.5rem;
+}
+body.post-type-wph_entries .wp-list-table .row-actions a {
+    color: #3E64DE;
+    font-weight: 500;
+}
+body.post-type-wph_entries .wp-list-table .row-actions a:hover {
+    color: #2F50BB;
+}
+body.post-type-wph_entries .wp-list-table .row-actions .trash a {
+    color: #EB5757;
+}
+body.post-type-wph_entries .wp-list-table .row-actions .trash a:hover {
+    color: #cc4d4d;
+}
+
+
+/* Style Table Pagination (Bottom) */
+body.post-type-wph_entries .tablenav.bottom {
+    background-color: #ffffff;
+    padding: 1rem 1.5rem;
+    border: 1px solid #E3E5E8;
+    border-top: none; /* Connects visually with table */
+    border-radius: 0 0 0.75rem 0.75rem; /* rounded-b-lg */
+    box-shadow: 0px 1px 2px 0px rgba(118, 126, 148, 0.06);
+    margin-top: 0; /* Remove top margin */
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+body.post-type-wph_entries .tablenav.bottom .alignleft {
+    float: none !important;
+}
+body.post-type-wph_entries .tablenav.bottom .alignright {
+    float: none !important;
+}
+
+body.post-type-wph_entries .tablenav .tablenav-pages {
+    color: #5B616F;
+    margin: 0; /* Reset margin */
+}
+body.post-type-wph_entries .tablenav .tablenav-pages a,
+body.post-type-wph_entries .tablenav .tablenav-pages span.current {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    text-decoration: none;
+    border: 1px solid #E3E5E8;
+    margin: 0 0.25rem;
+}
+body.post-type-wph_entries .tablenav .tablenav-pages a {
+    color: #5B616F;
+    background-color: #ffffff;
+}
+body.post-type-wph_entries .tablenav .tablenav-pages a:hover {
+     background-color: #FAFAFB;
+}
+body.post-type-wph_entries .tablenav .tablenav-pages span.current {
+    background-color: #F0F3FF;
+    color: #3E64DE;
+    font-weight: 600;
+    border-color: transparent;
+}
+body.post-type-wph_entries .tablenav .tablenav-pages .pagination-links .tablenav-pages-navspan {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #ffffff;
+    border: 1px solid #E3E5E8;
+    padding: 0.5rem 0.75rem;
+}
+body.post-type-wph_entries .tablenav .tablenav-pages .pagination-links .next-page,
+body.post-type-wph_entries .tablenav .tablenav-pages .pagination-links .prev-page {
+    padding: 0.5rem 0.75rem;
+}
+body.post-type-wph_entries .tablenav .displaying-num {
+     color: #5B616F;
+     font-size: 0.875rem;
+}
+
+/* Style WP Buttons/Selects in Tablenav (Top) */
+body.post-type-wph_entries .tablenav.top .button {
+    background-color: #ffffff;
+    border-color: #E3E5E8;
+    color: #5B616F;
+    box-shadow: none;
+    border-radius: 0.5rem;
+    padding: 0.4rem 1rem;
+    height: 38px; /* Match typical input height */
+    line-height: normal;
+    vertical-align: middle; /* Align better with selects */
+}
+body.post-type-wph_entries .tablenav.top .button:hover {
+    background-color: #FAFAFB;
+    border-color: #d1d5db;
+}
+body.post-type-wph_entries .tablenav.top select {
+     border-radius: 0.5rem;
+     border-color: #E3E5E8;
+     height: 38px; /* Match typical input height */
+     padding: 0.4rem 1rem;
+     vertical-align: middle; /* Align better with buttons */
+}
+
+
+/* Clear floats used by WP */
+body.post-type-wph_entries .tablenav:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
